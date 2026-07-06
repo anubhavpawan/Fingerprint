@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fingerprint Scanner</title>
+    <link rel="stylesheet" href="Fingerprint.css">
+</head>
+<body>
+
+
+
+    <div class="camera"></div>
+
+    <div class="screen">
+
+        <h2>Fingerprint Unlock</h2>
+
+        <p id="status">Touch Sensor</p>
+
+        <div class="scanner" id="scanner">
+
+            <svg class="fingerprint" viewBox="0 0 120 120">
+
+                <path d="M60 18
+                         C38 18 22 34 22 56
+                         C22 72 30 84 40 96
+                         M60 28
+                         C44 28 32 40 32 56
+                         C32 68 40 78 48 88
+                         M60 38
+                         C48 38 40 46 40 58
+                         C40 66 46 74 54 82
+                         M60 48
+                         C52 48 48 54 48 60
+                         C48 66 52 72 58 78"
+
+                      class="left"/>
+
+                <path d="M60 18
+                         C82 18 98 34 98 56
+                         C98 72 90 84 80 96
+                         M60 28
+                         C76 28 88 40 88 56
+                         C88 68 80 78 72 88
+                         M60 38
+                         C72 38 80 46 80 58
+                         C80 66 74 74 66 82
+                         M60 48
+                         C68 48 72 54 72 60
+                         C72 66 68 72 62 78"
+
+                      class="right"/>
+
+            </svg>
+
+            <div class="scan-line"></div>
+
+        </div>
+
+    </div>
+
+
+<script src="Fingerprint.js"></script>
+
+</body>
+</html>

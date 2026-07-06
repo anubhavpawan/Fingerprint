@@ -1,0 +1,327 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#05070d;
+    overflow:hidden;
+}
+
+.phone{
+
+    width:330px;
+
+    height:650px;
+
+    background:#111;
+
+    border:4px solid #2d2d2d;
+
+    border-radius:40px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 0 40px rgba(0,255,255,.15);
+
+}
+
+.camera{
+
+    width:120px;
+
+    height:26px;
+
+    background:#000;
+
+    border-radius:0 0 18px 18px;
+
+    position:absolute;
+
+    left:50%;
+
+    transform:translateX(-50%);
+}
+
+.screen{
+
+    width:100%;
+
+    height:100%;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+h2{
+
+    color:#ffffff;
+
+    letter-spacing:2px;
+
+    margin-bottom:15px;
+
+}
+
+#status{
+
+    color:#00eaff;
+
+    margin-bottom:50px;
+
+    font-size:18px;
+
+}
+
+.scanner{
+
+    position:relative;
+
+    width:230px;
+
+    height:230px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.fingerprint{
+
+    width:180px;
+
+    height:180px;
+
+}
+
+.fingerprint path{
+
+    fill:none;
+
+    stroke:#00c8ff;
+
+    stroke-width:2.8;
+
+    stroke-linecap:round;
+
+    stroke-linejoin:round;
+
+    filter:drop-shadow(0 0 8px #00eaff);
+
+}
+
+.scan-line{
+
+    position:absolute;
+
+    left:25px;
+
+    right:25px;
+
+    top:25px;
+
+    height:8px;
+
+    border-radius:20px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #00ffff,
+        #ffffff,
+        #00ffff,
+        transparent
+    );
+
+    box-shadow:
+    0 0 15px #00ffff,
+    0 0 35px #00ffff;
+
+    opacity:0;
+}
+
+.scan{
+
+    animation:scan 2.2s linear forwards;
+
+    opacity:1;
+}
+
+@keyframes scan{
+
+0%{
+
+top:25px;
+
+}
+
+100%{
+
+top:197px;
+
+}
+
+}
+
+/* Scanner Glow Ring */
+
+.scanner::before{
+
+content:"";
+
+position:absolute;
+
+width:210px;
+
+height:210px;
+
+border-radius:50%;
+
+border:2px solid rgba(0,255,255,.3);
+
+box-shadow:
+0 0 20px #00eaff,
+inset 0 0 20px #00eaff;
+
+animation:pulse 2s infinite;
+
+}
+
+@keyframes pulse{
+
+0%{
+
+transform:scale(.95);
+
+opacity:.4;
+
+}
+
+50%{
+
+transform:scale(1.05);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(.95);
+
+opacity:.4;
+
+}
+
+}
+
+
+/* Ripple Effect */
+
+.ripple{
+
+position:absolute;
+
+width:180px;
+
+height:180px;
+
+border-radius:50%;
+
+border:2px solid #00ffff;
+
+animation:ripple 1.2s ease-out;
+
+pointer-events:none;
+
+}
+
+@keyframes ripple{
+
+0%{
+
+transform:scale(.7);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:scale(1.6);
+
+opacity:0;
+
+}
+
+}
+
+
+/* Unlock Success */
+
+.success path{
+
+stroke:#00ff66 !important;
+
+filter:
+drop-shadow(0 0 8px #00ff66)
+drop-shadow(0 0 18px #00ff66);
+
+transition:.4s;
+
+}
+
+.success-ring{
+
+box-shadow:
+0 0 30px #00ff66,
+inset 0 0 30px #00ff66 !important;
+
+border-color:#00ff66 !important;
+
+}
+
+.unlock{
+
+animation:unlock .4s ease;
+
+}
+
+@keyframes unlock{
+
+0%{
+
+transform:scale(.9);
+
+}
+
+50%{
+
+transform:scale(1.05);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+}
